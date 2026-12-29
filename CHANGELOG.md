@@ -4,6 +4,8 @@ What changed for the people who use IncidentDesk: on-call engineers, support and
 
 ## Unreleased
 
+- New incidents on customer-facing services are raised one priority level at night and on weekends too, not only in business hours.
+
 ## 1.4.0
 
 - The daily report counts incidents by the local calendar day.
