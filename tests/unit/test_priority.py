@@ -25,3 +25,11 @@ def test_maintenance_lowers_one_level():
 def test_time_is_compared_in_the_service_time_zone():
     at = chicago(2026, 10, 13, 14, 0).astimezone(pytz.utc)  # 19:00 UTC
     assert compute_priority("major", True, at) == "P1"
+
+
+def test_customer_facing_is_raised_one_level_at_night():
+    assert compute_priority("major", True, chicago(2026, 10, 13, 23, 30)) == "P1"
+
+
+def test_customer_facing_is_raised_one_level_at_the_weekend():
+    assert compute_priority("major", True, chicago(2026, 10, 17, 10, 0)) == "P1"
