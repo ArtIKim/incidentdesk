@@ -1,3 +1,4 @@
+import pytest
 import pytz
 
 from incidentdesk.priority import compute_priority
@@ -25,3 +26,21 @@ def test_maintenance_lowers_one_level():
 def test_time_is_compared_in_the_service_time_zone():
     at = chicago(2026, 10, 13, 14, 0).astimezone(pytz.utc)  # 19:00 UTC
     assert compute_priority("major", True, at) == "P1"
+
+
+@pytest.mark.parametrize("at", [
+    chicago(2026, 10, 13, 23, 30).astimezone(pytz.utc),
+    chicago(2026, 10, 17, 10, 0),
+])
+@pytest.mark.parametrize(("severity", "expected"), [
+    ("critical", "P1"), ("major", "P1"), ("minor", "P2"), ("cosmetic", "P3"),
+])
+def test_customer_facing_is_raised_outside_business_hours(at, severity, expected):
+    assert compute_priority(severity, True, at) == expected
+
+
+@pytest.mark.parametrize("at", [chicago(2026, 10, 13, 14, 0), chicago(2026, 10, 18, 3, 0)])
+def test_customer_facing_p1_is_lowered_during_maintenance(at):
+    assert compute_priority("critical", True, at, in_maintenance=True) == "P2"
+    assert compute_priority("major", True, at, in_maintenance=True) == "P2"
+    assert compute_priority("cosmetic", False, at, in_maintenance=True) == "P4"
