@@ -4,7 +4,8 @@ What changed for the people who use IncidentDesk: on-call engineers, support and
 
 ## Unreleased
 
-- Incidents on customer-facing services opened at night or at the weekend now get the same priority as by day.
+- New incidents on customer-facing services now get one priority level higher at night and on weekends too, as they already did during the day. Already opened incidents keep their priority.
+- Critical incidents on customer-facing services opened during maintenance are now P2.
 
 ## 1.4.0
 
